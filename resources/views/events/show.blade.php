@@ -114,6 +114,16 @@
           </div>
         </div>
 
+        <div class="mt-4">
+          <label for="tipePembayaran" class="block text-sm font-bold mb-2">Tipe Pembayaran</label>
+          <select id="tipePembayaran" class="select select-bordered w-full">
+            <option value="">Pilih tipe pembayaran</option>
+            @foreach($tipePembayarans as $tipe)
+              <option value="{{ $tipe->id }}">{{ $tipe->nama }}</option>
+            @endforeach
+          </select>
+        </div>
+
         <div class="modal-action">
           <button class="btn">Tutup</button>
           <button type="button" class="btn btn-primary px-4 !bg-blue-900 text-white" id="confirmCheckout">Konfirmasi</button>
@@ -204,6 +214,9 @@
           const items = selectedTickets().map(t => ({ tiket_id: t.id, jumlah: getQty(t.id) }));
           if (items.length === 0) throw new Error('Tidak ada tiket dipilih');
 
+          const tipePembayaranId = document.getElementById('tipePembayaran').value;
+          if (!tipePembayaranId) throw new Error('Pilih tipe pembayaran dulu');
+
           const res = await fetch("{{ route('orders.store') }}", {
             method: 'POST',
             headers: {
@@ -211,7 +224,7 @@
               'Accept': 'application/json',
               'X-CSRF-TOKEN': '{{ csrf_token() }}'
             },
-            body: JSON.stringify({ event_id: {{ $event->id }}, items })
+            body: JSON.stringify({ event_id: {{ $event->id }}, tipe_pembayaran_id: tipePembayaranId, items })
           });
 
           const data = await res.json();

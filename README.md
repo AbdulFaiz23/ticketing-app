@@ -6,9 +6,9 @@ Aplikasi web pemesanan tiket event berbasis Laravel.
 
 - Autentikasi user dan admin (Laravel Breeze)
 - Katalog event dengan filter kategori
-- Detail event, pemilihan jumlah tiket, dan checkout
+- Detail event, pemilihan jumlah tiket, tipe pembayaran, dan checkout
 - Riwayat pesanan user
-- Panel admin untuk kelola kategori, event, tiket, dan riwayat transaksi
+- Panel admin untuk kelola kategori, event, tiket, tipe pembayaran, dan riwayat transaksi
 
 ## Cara Menjalankan
 

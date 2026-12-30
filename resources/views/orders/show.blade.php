@@ -37,6 +37,10 @@
             <span class="font-bold">Total</span>
             <span class="font-bold text-lg">Rp {{ number_format($order->total_harga, 0, ',', '.') }}</span>
           </div>
+          <div class="flex justify-between items-center">
+            <span class="text-gray-500">Tipe Pembayaran</span>
+            <span class="font-bold">{{ $order->tipePembayaran?->nama ?? '-' }}</span>
+          </div>
         </div>
       </div>
     </div>

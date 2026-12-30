@@ -11,14 +11,12 @@
       <div class="lg:flex ">
         <div class="lg:w-1/3 p-4">
           <img
-            src="{{ $order->event?->gambar ? asset($order->event->gambar) : 'https://img.daisyui.com/images/stock/photo-1606107557195-0e29a4b5b4aa.webp' }}"
-            alt="{{ $order->event?->judul ?? 'Event' }}" class="w-full object-cover mb-2" />
+            src="{{ $order->event?->gambar_url ?? 'https://img.daisyui.com/images/stock/photo-1606107557195-0e29a4b5b4aa.webp' }}"
+            alt="{{ $order->event?->judul ?? 'Event' }}" class="w-full h-48 object-cover rounded-lg mb-2" />
           <h2 class="font-semibold text-lg">{{ $order->event?->judul ?? 'Event' }}</h2>
           <p class="text-sm text-gray-500 mt-1">{{ $order->event?->lokasi ?? '' }}</p>
         </div>
         <div class="card-body lg:w-2/3">
-
-
           <div class="space-y-3">
             @foreach($order->detailOrders as $d)
               <div class="flex justify-between items-center">
@@ -38,7 +36,10 @@
           <div class="flex justify-between items-center">
             <span class="font-bold">Total</span>
             <span class="font-bold text-lg">Rp {{ number_format($order->total_harga, 0, ',', '.') }}</span>
-
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-gray-500">Tipe Pembayaran</span>
+            <span class="font-bold">{{ $order->tipePembayaran?->nama ?? '-' }}</span>
           </div>
           <div class="sm:ml-auto sm:mt-auto sm:mr-0 mx-auto mt-3 flex gap-2">
             <a href="{{ route('admin.histories.index') }}" class="btn btn-primary">Kembali ke Riwayat</a>

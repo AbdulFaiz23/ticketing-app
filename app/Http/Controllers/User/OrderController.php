@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Models\DetailOrder;
 use App\Models\Order;
 use App\Models\Tiket;
-use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -16,8 +15,7 @@ class OrderController extends Controller
 {
     public function index()
     {
-        $user = Auth::user() ?? User::first();
-        $orders = Order::where('user_id', $user->id)
+        $orders = Order::where('user_id', Auth::id())
             ->with('event')
             ->orderBy('created_at', 'desc')
             ->get();
@@ -27,7 +25,10 @@ class OrderController extends Controller
 
     public function show(Order $order)
     {
-        $order->load('detailOrders.tiket', 'event');
+        // Pastikan user hanya bisa melihat pesanannya sendiri
+        abort_unless((int) $order->user_id === (int) Auth::id(), 403);
+
+        $order->load('detailOrders.tiket', 'event', 'tipePembayaran');
 
         return view('orders.show', compact('order'));
     }
@@ -36,6 +37,7 @@ class OrderController extends Controller
     {
         $data = $request->validate([
             'event_id' => 'required|exists:events,id',
+            'tipe_pembayaran_id' => 'required|exists:tipe_pembayarans,id',
             'items' => 'required|array|min:1',
             'items.*.tiket_id' => 'required|integer|exists:tikets,id',
             'items.*.jumlah' => 'required|integer|min:1',
@@ -59,6 +61,7 @@ class OrderController extends Controller
                 $order = Order::create([
                     'user_id' => $user->id,
                     'event_id' => $data['event_id'],
+                    'tipe_pembayaran_id' => $data['tipe_pembayaran_id'],
                     'order_date' => Carbon::now(),
                     'total_harga' => $total,
                 ]);
